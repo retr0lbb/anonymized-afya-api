@@ -1,0 +1,19 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: 'bitnami/mysql:latest'
+    container_name: bitnami_mysql
+    restart: always
+    environment:
+      - ALLOW_EMPTY_PASSWORD=yes
+      - MYSQL_DATABASE=afya
+      - MYSQL_USER=admin
+      - MYSQL_PASSWORD=admin
+    ports:
+      - "3306:3306"
+    volumes:
+      - mysql_data:/bitnami/mysql/data
+
+volumes:
+  mysql_data:
