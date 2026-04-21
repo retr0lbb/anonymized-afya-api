@@ -1,6 +1,5 @@
 from flask import Flask
 from flask_cors import CORS
-from Infrastructure.Setups.ConnectionSetup import context, url_context
 from Application.Controllers.PersonController import PersonController
 from Application.Controllers.SurveyController import SurveyController
 from Application.Controllers.ChoicesController import ChoicesController

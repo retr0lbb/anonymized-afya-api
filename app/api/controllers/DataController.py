@@ -1,16 +1,27 @@
-# Controlador para Dados Genéricos
-from flask import Blueprint, jsonify, request
+from flask import jsonify, send_file
 from app.services.DataService import DataService
+from Application.Models.Responses.ErrorResponseModel import ErrorResponseModel
 
-data_controller = Blueprint('data', __name__)
-data_service = DataService()
+class DataController:
+    @staticmethod
+    def setup_controller(app):
+        @app.route('/data/update', methods=['GET'])
+        def get_data():
+            try:
+                data = DataService.get_all_data()
+                status = DataService.transform_data_into_excel(data)
 
-@data_controller.route('/data', methods=['GET'])
-def list_data():
-    return jsonify(data_service.list_data())
+                if(status == False):
+                    return jsonify(ErrorResponseModel(Errors=['Erro no processamento do arquivo']).dict()), 500
+                
+                path = "app/utils/out/AFYA_Atualizado.xlsx"
+                return send_file(
+                    path_or_file=path,
+                    as_attachment=True,
+                    download_name=f"Afya_atualizado.xlsx", #TODO colocar um nome dinamico aqui depois
+                    mimetype="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+                )
 
-@data_controller.route('/data', methods=['POST'])
-def add_data():
-    item = request.get_json()  # Expecta um item genérico
-    data_service.add_data(item)
-    return jsonify({'message': 'Data added successfully'})
+            except Exception as e:
+                print(e)
+                return jsonify(ErrorResponseModel(Errors=['Erro interno']).dict()), 500

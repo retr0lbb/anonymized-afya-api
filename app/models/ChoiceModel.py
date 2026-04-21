@@ -1,4 +1,4 @@
-from Infrastructure.Setups.ConnectionSetup import context
+from app.db.setup.connection import context
 
 class ChoiceModel(context.Model):
     __tablename__ = 'choices'

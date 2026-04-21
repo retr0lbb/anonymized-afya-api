@@ -1,16 +1,15 @@
-# Controlador para Choices
-from flask import Blueprint, jsonify, request
-from app.services.ChoicesService import ChoicesService
+from flask import jsonify
+from services.ChoicesService import ChoicesService
+from Application.Models.Responses.ErrorResponseModel import ErrorResponseModel
 
-choices_controller = Blueprint('choices', __name__)
-choices_service = ChoicesService()
+class ChoicesController:
+    @staticmethod
+    def setup_controller(app):
+        @app.route('/choices/choices', methods=['GET'])
+        def get_choices():
+            try:
+                choices = ChoicesService.get_all_choices()
+                return jsonify(choices), 200
 
-@choices_controller.route('/choices', methods=['GET'])
-def list_choices():
-    return jsonify(choices_service.list_choices())
-
-@choices_controller.route('/choices', methods=['POST'])
-def add_choice():
-    data = request.get_json()
-    choices_service.add_choice(data['choice_id'], data['description'])
-    return jsonify({'message': 'Choice added successfully'})
+            except Exception as e:
+                return jsonify(ErrorResponseModel(Errors=['Erro interno']).dict()), 500
