@@ -1,15 +1,11 @@
-# Serviço para lidar com Moments
-# Originalmente em services/Services/MomentsService.py
+from app.extensions import db
+from app.models.moment import MomentModel
 
-from app.models.MomentModel import MomentModel
 
 class MomentsService:
-    def __init__(self):
-        self.moments = []
+    """Read-only service for the moments lookup table."""
 
-    def add_moment(self, moment_id: int, event: str):
-        moment = MomentModel(moment_id, event)
-        self.moments.append(moment)
-
-    def list_moments(self):
-        return [moment.to_dict() for moment in self.moments]
+    @staticmethod
+    def get_all_moments() -> list:
+        moments = db.session.query(MomentModel).all()
+        return [{"id": m.id, "description": m.description} for m in moments]

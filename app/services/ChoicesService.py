@@ -1,15 +1,11 @@
-# Serviço para lidar com Choices
-# Originalmente em services/Services/ChoicesService.py
+from app.extensions import db
+from app.models.choice import ChoiceModel
 
-from app.models.ChoiceModel import ChoiceModel
 
 class ChoicesService:
-    def __init__(self):
-        self.choices = []
+    """Read-only service for the choices lookup table."""
 
-    def add_choice(self, choice_id: int, description: str):
-        choice = ChoiceModel(choice_id, description)
-        self.choices.append(choice)
-
-    def list_choices(self):
-        return [choice.to_dict() for choice in self.choices]
+    @staticmethod
+    def get_all_choices() -> list:
+        choices = db.session.query(ChoiceModel).all()
+        return [{"id": c.id, "description": c.description} for c in choices]
