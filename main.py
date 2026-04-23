@@ -1,6 +1,7 @@
 from app import create_app
+import app.providers.fakerProvider
 
-app = create_app()
+application = create_app()
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=3334, debug=True)
+    application.run(host="0.0.0.0", port=3334, debug=True)

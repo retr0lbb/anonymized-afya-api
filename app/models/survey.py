@@ -50,6 +50,10 @@ class SurveyModel(db.Model):
         server_default=db.func.current_timestamp(),
         onupdate=db.func.current_timestamp(),
     )
+    created_at = db.Column(
+        db.TIMESTAMP,
+        server_default=db.func.current_timestamp(),
+    )
 
     user = db.relationship("PersonModel", back_populates="surveys")
     moment = db.relationship("MomentModel")

@@ -19,5 +19,9 @@ class PersonModel(db.Model):
         server_default=db.func.current_timestamp(),
         onupdate=db.func.current_timestamp(),
     )
+    created_at = db.Column(
+        db.TIMESTAMP,
+        server_default=db.func.current_timestamp(),
+    )
 
     surveys = db.relationship("SurveyModel", back_populates="user")

@@ -32,7 +32,9 @@ def create_user():
 @person_bp.route("/persons", methods=["GET"])
 def get_users():
     try:
-        result = PersonService.get_all_users()
+        page = request.args.get("page", 1, type=int)
+        size = request.args.get("size", 10, type=int)
+        result = PersonService.get_all_users(page=page, size=size)
         return jsonify(result), 200
 
     except Exception as e:

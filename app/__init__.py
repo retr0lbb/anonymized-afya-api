@@ -32,7 +32,7 @@ def create_app():
     # Ensure tables exist
     with app.app_context():
         # Import models so SQLAlchemy knows about them
-        import app.models  # noqa: F401
+        from app import models  # noqa: F401
         db.create_all()
 
     return app

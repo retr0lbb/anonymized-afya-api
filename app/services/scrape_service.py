@@ -148,7 +148,6 @@ class ScrapeService:
                     (By.XPATH, "//tr[contains(@class, 'pointer')]/td[1]")
                 )
             )
-            # FIX: was using `is not "null"` (identity check) — now uses != (equality)
             if name_td.text and name_td.text != "null":
                 return name_td.text
             return None

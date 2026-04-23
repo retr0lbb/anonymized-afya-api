@@ -4,6 +4,8 @@ from sqlalchemy.sql import text
 from datetime import datetime, timedelta
 
 
+from app.utils.pagination import paginate
+
 class SurveyService:
     """Handles Survey creation, validation, and retrieval."""
 
@@ -89,9 +91,12 @@ class SurveyService:
         return {"is_valid": True, "survey_id": survey_id}
 
     @staticmethod
-    def get_all_surveys() -> list:
-        surveys = db.session.query(SurveyModel).all()
-        return [SurveyService._serialize_survey(s) for s in surveys]
+    def get_all_surveys(page=1, size=10) -> dict:
+        query = db.session.query(SurveyModel)
+        paginated = paginate(query, SurveyModel, page, size)
+
+        paginated["items"] = [SurveyService._serialize_survey(s) for s in paginated["items"]]
+        return paginated
 
     @staticmethod
     def get_surveys_by_date(date_str: str) -> list:
@@ -150,6 +155,11 @@ class SurveyService:
             "updated_date": (
                 survey.updated_date.strftime("%Y-%m-%d %H:%M:%S")
                 if survey.updated_date
+                else None
+            ),
+            "created_at": (
+                survey.created_at.strftime("%Y-%m-%d %H:%M:%S")
+                if survey.created_at
                 else None
             ),
         }

@@ -3,6 +3,7 @@ from app.models.person import PersonModel
 from app.utils.validators import is_valid_cpf, is_valid_phone, is_valid_email
 from datetime import datetime, timedelta
 
+from app.utils.pagination import paginate
 
 class PersonService:
     """Handles Person (user) creation, validation, and retrieval."""
@@ -54,9 +55,12 @@ class PersonService:
         return {"is_valid": True, "id": new_user.id}
 
     @staticmethod
-    def get_all_users() -> list:
-        users = db.session.query(PersonModel).all()
-        return [PersonService._serialize_user(u) for u in users]
+    def get_all_users(page=1, size=10) -> dict:
+        query = db.session.query(PersonModel)
+        paginated = paginate(query, PersonModel, page, size)
+
+        paginated["items"] = [PersonService._serialize_user(u) for u in paginated["items"]]
+        return paginated
 
     @staticmethod
     def get_users_by_date(date_str: str) -> list:
@@ -86,6 +90,11 @@ class PersonService:
             "updated_date": (
                 user.updated_date.strftime("%Y-%m-%d %H:%M:%S")
                 if user.updated_date
+                else None
+            ),
+            "created_at": (
+                user.created_at.strftime("%Y-%m-%d %H:%M:%S")
+                if user.created_at
                 else None
             ),
         }

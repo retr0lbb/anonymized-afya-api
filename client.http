@@ -1,0 +1,122 @@
+@baseUrl = http://localhost:3334/api
+
+
+##############################
+#        PERSONS             #
+##############################
+
+### Listar todos os usuários
+GET {{baseUrl}}/persons
+
+###
+
+###
+### Criar dados com o faker (Bulk)
+POST {{baseUrl}}/seed
+Content-Type: application/json
+
+{
+    "count": 50000
+}
+
+
+### Criar um novo usuário
+POST {{baseUrl}}/persons
+Content-Type: application/json
+
+{
+  "name": "Henrique Cavalcante",
+  "cpf": "02843591732",
+  "birth_date": "1943-03-29",
+  "phone": "77448768213",
+  "email": "augusto73@example.org",
+  "privacy_policy": false,
+  "afya_research": true,
+  "crm": null,
+  "is_doctor": false
+}
+
+
+###
+
+### Buscar usuários por data
+GET {{baseUrl}}/persons/by-date?date=2026-04-23
+
+
+##############################
+#        SURVEYS             #
+##############################
+
+### Listar todas as pesquisas
+GET {{baseUrl}}/surveys
+
+###
+
+### Criar uma nova pesquisa
+POST {{baseUrl}}/surveys
+Content-Type: application/json
+
+{
+    "user_id": 1,
+    "moment_id": 1,
+    "faculty_interest_ids": [1, 2],
+    "knows_afya": true,
+    "uses_afya_products": false,
+    "stars": 4,
+    "choice_ids": [1, 2]
+}
+
+###
+
+### Buscar pesquisas por data
+GET {{baseUrl}}/surveys/by-date?date=2026-04-23
+
+
+##############################
+#        CHOICES             #
+##############################
+
+### Listar todas as opções
+GET {{baseUrl}}/choices
+
+
+##############################
+#        MOMENTS             #
+##############################
+
+### Listar todos os momentos
+GET {{baseUrl}}/moments
+
+
+##############################
+#    FACULTY INTERESTS       #
+##############################
+
+### Listar todos os interesses acadêmicos
+GET {{baseUrl}}/interests
+
+
+##############################
+#          DATA              #
+##############################
+
+### Baixar planilha Excel com dados do dia
+GET {{baseUrl}}/data/update
+
+
+##############################
+#        DOCTORS             #
+##############################
+
+### Buscar médico por CRM (via URL param)
+GET {{baseUrl}}/doctors/123456
+
+###
+
+### Buscar médico por CRM (via body)
+POST {{baseUrl}}/doctors
+Content-Type: application/json
+
+{
+    "crm": "123456"
+}
