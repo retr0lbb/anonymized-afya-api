@@ -106,3 +106,19 @@ CREATE TABLE survey_faculty_interests (
     CONSTRAINT fk_sf_survey FOREIGN KEY (survey_id) REFERENCES surveys(id) ON DELETE CASCADE,
     CONSTRAINT fk_sf_interest FOREIGN KEY (faculty_interest_id) REFERENCES faculty_interests(id) ON DELETE CASCADE
 );
+
+-- =============================================
+-- Migration: Índices de performance
+-- Afya Database
+-- =============================================
+ 
+-- surveys: JOINs com users e moments
+CREATE INDEX idx_surveys_user_id   ON surveys(user_id);
+CREATE INDEX idx_surveys_moment_id ON surveys(moment_id);
+ 
+-- survey_choices: LEFT JOIN com surveys
+CREATE INDEX idx_survey_choices_survey_id ON survey_choices(survey_id);
+ 
+-- survey_faculty_interests: LEFT JOIN com surveys
+CREATE INDEX idx_survey_faculty_interests_survey_id ON survey_faculty_interests(survey_id);
+ 
