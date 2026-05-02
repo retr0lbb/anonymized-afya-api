@@ -1,5 +1,4 @@
 from app import create_app
-import app.providers.fakerProvider
 
 application = create_app()
 

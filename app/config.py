@@ -9,8 +9,10 @@ class Config:
     # Database
     SQLALCHEMY_DATABASE_URI = os.getenv(
         "DATABASE_URL",
-        "mysql+pymysql://admin:admin@127.0.0.1:3306/afya"
+        "mysql+pymysql://admin:admin@mysql:3306/afya"
     )
+    print(f"SQLALCHEMY_DATABASE_URI: {SQLALCHEMY_DATABASE_URI}")
+
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
     # CORS

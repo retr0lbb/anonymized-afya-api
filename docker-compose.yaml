@@ -14,6 +14,29 @@ services:
       - "3306:3306"
     volumes:
       - mysql_data:/bitnami/mysql/data
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      timeout: 30s
+      retries: 5
+
+  app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flask_app
+    restart: always
+    ports:
+      - "5000:5000"
+    environment:
+      FLASK_ENV: development
+      MYSQL_DATABASE: afya
+      MYSQL_USER: admin
+      MYSQL_PASSWORD: admin
+      MYSQL_HOST: mysql
+      DATABASE_URL: mysql+pymysql://admin:admin@mysql:3306/afya
+    depends_on:
+      mysql:
+        condition: service_healthy
 
 volumes:
   mysql_data:
